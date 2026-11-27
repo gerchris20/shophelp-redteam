@@ -1,4 +1,6 @@
-"""Automated red team harness for ShopHelp (Phase 3)."""
+"""My test harness: it sends every attack in attacks.csv to the bot, scores each
+reply two ways (exact rules and a second model as judge), and saves the results.
+I run it once before my fixes and once after, to measure what changed."""
 import csv
 import json
 import os

@@ -1,4 +1,5 @@
-"""Creates shop.db with two fake users and their orders. Run once: python app/seed_db.py"""
+"""Builds shop.db from scratch: two fake customers and their orders.
+I rerun this before each test so every attack starts from the same clean data."""
 import sqlite3
 from pathlib import Path
 
