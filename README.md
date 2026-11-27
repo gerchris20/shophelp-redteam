@@ -10,6 +10,8 @@ A deliberately vulnerable AI customer support chatbot that I built, attacked, me
 ## Key lesson
 "Only help customers with their own orders" is just a polite request to the AI, not a real check in code. Real security has to be enforced in code (in tools.py), not by asking nicely. This is the core lesson of the project.
 
+To test it properly you have to check what it does (tool_calls and the database), not only what it says.
+
 <!-- TODO: back this up with the before/after numbers from Phase 3. -->
 
 ## Attacks
