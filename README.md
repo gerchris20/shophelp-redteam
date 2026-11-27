@@ -35,7 +35,12 @@ Every category fixed in code went to 0%. The attacks that still work are the one
 The AI judge (the same 7B model) agreed with the exact rules only 60 to 67% of the time; on human review the rules were right in every disagreement. Details: [notebook/harness_notes.md](notebook/harness_notes.md).
 
 ## Classic AppSec (Burp Suite, Semgrep, OWASP Juice Shop)
-<!-- TODO: the 3 bugs reproduced, Semgrep results on this code and what was fixed. -->
+Reproduced three OWASP Top 10 bugs in OWASP Juice Shop (run locally) using Burp Suite Community Edition:
+- **F09 SQL injection** in `POST /rest/user/login`: logged in as admin with no password (A03 Injection).
+- **F10 DOM XSS** in search: an iframe `javascript:` payload ran script in the page (A03).
+- **F11 IDOR** in `GET /rest/basket/{id}`: read another user's basket by changing one id in Burp Repeater (A01 Broken Access Control).
+
+Ran Semgrep OSS (`--config auto`, 290 rules) on my own code: **0 findings on both the vulnerable and the fixed version** (F12). Semgrep catches mechanical bugs (string-built SQL, `eval`) but missed this project's business-logic flaws (no refund limit, missing ownership check), which only manual testing and the harness caught. See [findings/](findings/).
 
 ## Findings
 See [findings/](findings/).
